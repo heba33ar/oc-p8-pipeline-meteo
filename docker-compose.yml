@@ -1,0 +1,27 @@
+# Base PostgreSQL locale du projet GreenCoop - Forecast 2.0
+# Airbyte y charge les donnees brutes (schema raw), DBT les transforme ensuite.
+# Les identifiants viennent du fichier .env (copie de .env.example).
+services:
+  postgres:
+    image: postgres:16
+    container_name: greencoop-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      # 5433 cote machine car le port 5432 est deja utilise par un autre conteneur
+      - "5433:5432"
+    volumes:
+      # Volume nomme : les donnees restent meme si le conteneur est supprime
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # Verifie que PostgreSQL accepte les connexions
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  pgdata:

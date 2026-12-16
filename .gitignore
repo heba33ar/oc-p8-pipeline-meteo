@@ -1,0 +1,30 @@
+# Notes de travail (pas des livrables)
+PLAN.md
+GUIDE.md
+CONCEPTS.md
+transcript*.md
+
+# Fichiers fournis par OpenClassrooms (fiche, donnees)
+docs/oc/
+
+# Secrets : jamais dans le depot
+.env
+*.pem
+
+# Environnement Python
+.venv/
+__pycache__/
+
+# DBT (fichiers generes)
+target/
+dbt_packages/
+logs/
+
+# Livrables et captures d'ecran (gardes en local)
+livrables/
+assets/captures/
+*.zip
+
+# macOS / Office
+.DS_Store
+~$*
