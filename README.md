@@ -25,6 +25,14 @@ Ingérer les relevés de 6 stations météo (réseau InfoClimat et stations amat
 ## Lancer le projet en local
 
 1. Copier `.env.example` en `.env` et choisir un mot de passe
-2. Démarrer PostgreSQL : `docker compose up -d`
-3. Installer et lancer Airbyte : `abctl local install`
-4. *(à compléter au fil du projet : DBT, tests, documentation)*
+2. Démarrer PostgreSQL : `docker compose up -d` (port 5433)
+3. Installer et lancer Airbyte : `brew tap airbytehq/tap && brew install abctl`, puis `abctl local install` (interface sur http://localhost:8000, identifiants avec `abctl local credentials`)
+4. Installer DBT dans un environnement Python 3.11 :
+   ```bash
+   python3.11 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+5. *(à compléter au fil du projet : DBT, tests, documentation)*
+
+Versions testées : PostgreSQL 16, abctl v0.30.4, dbt-core 1.12.8, dbt-postgres 1.11.0.

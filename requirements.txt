@@ -1,0 +1,4 @@
+# DBT Core (runtime open source, licence Apache 2.0) et l'adaptateur PostgreSQL
+# Versions figees pour que l'image Docker (etape AWS) soit identique au local
+dbt-core==1.12.8
+dbt-postgres==1.11.0
