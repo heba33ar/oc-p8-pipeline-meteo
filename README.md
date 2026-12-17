@@ -19,6 +19,8 @@ Ingérer les relevés de 6 stations météo (réseau InfoClimat et stations amat
 |---|---|
 | `docker-compose.yml` | Base PostgreSQL locale (port 5433) |
 | `.env.example` | Variables à copier dans `.env` (jamais commité) |
+| `scripts/excel_vers_csv.py` | Convertit les 2 fichiers Excel Weather Underground en CSV en ajoutant le nom de l'onglet (= la date), valeurs inchangées |
+| `data/csv/` | Les 2 CSV produits, lus par Airbyte via le lien GitHub |
 | `greencoop_dbt/` | Projet DBT (à venir) |
 | `deploy/aws/` | Déploiement AWS (à venir) |
 
@@ -33,6 +35,11 @@ Ingérer les relevés de 6 stations météo (réseau InfoClimat et stations amat
    source .venv/bin/activate
    pip install -r requirements.txt
    ```
-5. *(à compléter au fil du projet : DBT, tests, documentation)*
+5. Convertir les fichiers Excel en CSV (le connecteur Airbyte perd le nom des onglets, qui porte la date) :
+   ```bash
+   pip install -r scripts/requirements.txt
+   python scripts/excel_vers_csv.py
+   ```
+6. *(à compléter au fil du projet : DBT, tests, documentation)*
 
-Versions testées : PostgreSQL 16, abctl v0.30.4, dbt-core 1.12.8, dbt-postgres 1.11.0.
+Versions testées : PostgreSQL 16, abctl v0.30.4, dbt-core 1.12.8, dbt-postgres 1.11.0, pandas 3.1.2, openpyxl 3.1.5.
