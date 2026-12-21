@@ -1,0 +1,38 @@
+
+# Name your project! Project names should contain only lowercase characters
+# and underscores. A good package name should reflect your organization's
+# name or the intended use of these models
+name: 'greencoop_dbt'
+version: '1.0.0'
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'greencoop_dbt'
+
+# These configurations specify where dbt should look for different types of files.
+# The `model-paths` config, for example, states that models in this project can be
+# found in the "models/" directory. You probably won't need to change these!
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+
+# Les 3 couches du projet : chaque dossier de models/ a son schema et son type
+# view = requete enregistree (rien n'est stocke) ; table = donnees stockees, rapides a lire
+models:
+  greencoop_dbt:
+    staging:          # nettoyage, une source a la fois
+      +materialized: view
+      +schema: staging
+    intermediate:     # assemblage des 3 sources
+      +materialized: view
+      +schema: intermediate
+    marts:            # schema en etoile pour les Data Scientists
+      +materialized: table
+      +schema: marts

@@ -1,0 +1,15 @@
+# Connexion de DBT a PostgreSQL
+# Aucun mot de passe ici : DBT lit les variables d'environnement (chargees depuis le fichier .env)
+# host et port ont une valeur par defaut pour le local ; en Docker / sur AWS on les changera par variable
+greencoop_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5433') | as_number }}"
+      user: "{{ env_var('POSTGRES_USER') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD') }}"
+      dbname: "{{ env_var('POSTGRES_DB') }}"
+      schema: analytics   # schema de base ; les couches deviennent analytics_staging, analytics_marts...
+      threads: 4
