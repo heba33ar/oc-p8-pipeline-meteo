@@ -23,7 +23,7 @@ Ingérer les relevés de 6 stations météo (réseau InfoClimat et stations amat
 | `data/csv/` | Les 2 CSV produits, lus par Airbyte via le lien GitHub |
 | `Dockerfile` | Image Docker de DBT, la même en local et sur AWS |
 | `greencoop_dbt/` | Projet DBT : `staging` (nettoyage par source), `intermediate` (assemblage), `marts` (schéma en étoile), `seeds` (les 2 stations Weather Underground) |
-| `deploy/aws/` | Déploiement AWS (à venir) |
+| `deploy/aws/` | Configuration de l'agent CloudWatch (envoi des logs Airbyte du serveur EC2) |
 
 ## Lancer le projet en local
 
