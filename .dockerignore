@@ -1,0 +1,7 @@
+# Fichiers a ne jamais copier dans l'image
+.env
+.git
+.venv
+**/target
+**/logs
+**/.user.yml

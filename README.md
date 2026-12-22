@@ -21,6 +21,7 @@ Ingérer les relevés de 6 stations météo (réseau InfoClimat et stations amat
 | `.env.example` | Variables à copier dans `.env` (jamais commité) |
 | `scripts/excel_vers_csv.py` | Convertit les 2 fichiers Excel Weather Underground en CSV en ajoutant le nom de l'onglet (= la date), valeurs inchangées |
 | `data/csv/` | Les 2 CSV produits, lus par Airbyte via le lien GitHub |
+| `Dockerfile` | Image Docker de DBT, la même en local et sur AWS |
 | `greencoop_dbt/` | Projet DBT : `staging` (nettoyage par source), `intermediate` (assemblage), `marts` (schéma en étoile), `seeds` (les 2 stations Weather Underground) |
 | `deploy/aws/` | Déploiement AWS (à venir) |
 
@@ -49,6 +50,11 @@ Ingérer les relevés de 6 stations météo (réseau InfoClimat et stations amat
    dbt test            # 13 tests de qualité
    dbt docs generate   # documentation et lineage
    dbt docs serve      # ouvre la documentation sur http://localhost:8080
+   ```
+7. Ou lancer DBT avec Docker (stations, transformations et tests) :
+   ```bash
+   docker build -t greencoop-dbt .
+   docker run --rm --env-file .env -e POSTGRES_HOST=host.docker.internal -e POSTGRES_PORT=5433 greencoop-dbt
    ```
 
 ## Modèle de données
