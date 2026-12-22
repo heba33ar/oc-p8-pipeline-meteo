@@ -65,6 +65,20 @@ Schéma en étoile dans `analytics_marts` :
 - `dim_weather_stations` : 1 ligne = 1 station (6 lignes), reliée par `station_id`
 - Index : `(station_id, observed_at)` unique et `(observed_at)` sur la table de faits, `(station_id)` unique sur les stations
 
+## Tests de qualité
+
+`dbt test` lance 13 tests après chaque transformation :
+
+| Type | Nombre | Ce qui est vérifié |
+|---|---|---|
+| Unicité | 2 | pas de station ni de relevé en double |
+| Valeurs non nulles | 6 | station, date, température, direction du vent... |
+| Relation | 1 | chaque relevé a une station connue |
+| Valeurs autorisées | 1 | réseau d'origine connu |
+| Règles métier | 3 | température de -25 à 45 °C, humidité de 0 à 100 %, aucun relevé perdu |
+
+Résultat du 22/12/2026, identique en local et sur AWS : 12 réussis, 1 avertissement, 0 erreur. L'avertissement signale 88 relevés sur 4 950 (1,8 %) sans direction du vent : ces cases sont déjà vides dans les fichiers d'origine.
+
 Limite connue : les heures InfoClimat sont en UTC, celles de Weather Underground en heure locale (UTC+2 en octobre).
 
 Versions testées : PostgreSQL 16, abctl v0.30.4, dbt-core 1.12.8, dbt-postgres 1.11.0, pandas 3.1.2, openpyxl 3.1.5.
