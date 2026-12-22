@@ -55,6 +55,7 @@ Schéma en étoile dans `analytics_marts` :
 
 - `fct_weather_observations` : 1 ligne = 1 relevé d'une station à un moment donné (4 950 lignes)
 - `dim_weather_stations` : 1 ligne = 1 station (6 lignes), reliée par `station_id`
+- Index : `(station_id, observed_at)` unique et `(observed_at)` sur la table de faits, `(station_id)` unique sur les stations
 
 Limite connue : les heures InfoClimat sont en UTC, celles de Weather Underground en heure locale (UTC+2 en octobre).
 

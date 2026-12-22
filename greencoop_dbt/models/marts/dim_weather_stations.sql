@@ -1,6 +1,11 @@
 -- Table de dimension : toutes les stations meteo
 -- 1 ligne = 1 station (cle : station_id)
 
+-- Index unique : une station ne peut pas apparaitre 2 fois
+{{ config(
+    indexes=[{'columns': ['station_id'], 'unique': True}]
+) }}
+
 select
     station_id,
     station_name,
