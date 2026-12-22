@@ -1,0 +1,5 @@
+version: 2
+
+models:
+  - name: int_weather_observations
+    description: "Releves des 3 sources empiles avec les memes colonnes. NULL = mesure non fournie par la source"

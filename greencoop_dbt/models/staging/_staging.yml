@@ -1,0 +1,12 @@
+version: 2
+
+# Descriptions des modeles de nettoyage (affichees dans la documentation dbt)
+models:
+  - name: stg_infoclimat
+    description: "Releves des 4 stations InfoClimat : le JSON est transforme en 1 ligne par releve"
+  - name: stg_infoclimat_stations
+    description: "Les 4 stations InfoClimat, lues dans le JSON"
+  - name: stg_wu_ichtegem
+    description: "Releves de la station Ichtegem : unites retirees du texte, puis conversion en degC, km/h, hPa et mm"
+  - name: stg_wu_la_madeleine
+    description: "Releves de la station La Madeleine : unites retirees du texte, puis conversion en degC, km/h, hPa et mm"

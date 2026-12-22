@@ -1,0 +1,96 @@
+version: 2
+
+# Description et tests standards des 2 tables finales
+# unique = pas de doublon ; not_null = jamais vide
+# relationships = la valeur existe dans l'autre table ; accepted_values = liste autorisee
+models:
+  - name: dim_weather_stations
+    description: "Table de dimension : 1 ligne = 1 station meteo (6 stations)"
+    columns:
+      - name: station_id
+        description: "Identifiant de la station (cle)"
+        data_tests:
+          - unique
+          - not_null
+      - name: source
+        description: "Reseau d'origine de la station"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['InfoClimat', 'Weather Underground']
+      - name: station_name
+        description: "Nom de la station"
+      - name: city
+        description: "Ville (vide pour InfoClimat)"
+      - name: latitude
+        description: "Latitude en degres"
+      - name: longitude
+        description: "Longitude en degres"
+      - name: elevation_m
+        description: "Altitude en metres"
+      - name: hardware
+        description: "Materiel de la station (vide pour InfoClimat)"
+      - name: software
+        description: "Logiciel de la station (vide pour InfoClimat)"
+
+  - name: fct_weather_observations
+    description: "Table de faits : 1 ligne = 1 releve d'une station a un moment donne"
+    columns:
+      - name: observation_id
+        description: "Identifiant du releve (station + date)"
+        data_tests:
+          - unique
+          - not_null
+      - name: station_id
+        description: "Station qui a fait le releve (lien avec dim_weather_stations)"
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_weather_stations')
+                field: station_id
+      - name: observed_at
+        description: "Date et heure du releve (UTC pour InfoClimat, heure locale pour Weather Underground)"
+        data_tests:
+          - not_null
+      - name: temperature_c
+        description: "Temperature en degres Celsius"
+        data_tests:
+          - not_null
+      - name: wind_direction_deg
+        description: "Direction du vent en degres (0 = nord, 90 = est)"
+        data_tests:
+          # avertissement seulement : une direction manquante ne bloque pas le pipeline
+          - not_null:
+              config:
+                severity: warn
+      - name: dew_point_c
+        description: "Point de rosee en degres Celsius"
+      - name: humidity_pct
+        description: "Humidite en %"
+      - name: pressure_hpa
+        description: "Pression en hPa"
+      - name: wind_speed_kmh
+        description: "Vitesse du vent en km/h"
+      - name: wind_gust_kmh
+        description: "Rafales en km/h"
+      - name: precip_1h_mm
+        description: "Pluie sur 1 heure en mm (InfoClimat)"
+      - name: precip_3h_mm
+        description: "Pluie sur 3 heures en mm (InfoClimat)"
+      - name: precip_rate_mm_h
+        description: "Intensite de la pluie en mm/h (Weather Underground)"
+      - name: precip_accum_mm
+        description: "Cumul de pluie en mm (Weather Underground)"
+      - name: visibility_m
+        description: "Visibilite en metres (InfoClimat)"
+      - name: cloud_cover_octas
+        description: "Couverture nuageuse, de 0 a 8 (InfoClimat)"
+      - name: snow_depth_cm
+        description: "Neige au sol en cm (InfoClimat)"
+      - name: weather_code_wmo
+        description: "Code du temps observe (InfoClimat)"
+      - name: solar_w_m2
+        description: "Rayonnement solaire en W/m2 (Weather Underground)"
+      - name: uv_index
+        description: "Indice UV (Weather Underground)"

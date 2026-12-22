@@ -46,8 +46,10 @@ Ingérer les relevés de 6 stations météo (réseau InfoClimat et stations amat
    set -a; source ../.env; set +a
    dbt seed
    dbt run
+   dbt test            # 13 tests de qualité
+   dbt docs generate   # documentation et lineage
+   dbt docs serve      # ouvre la documentation sur http://localhost:8080
    ```
-7. *(à compléter au fil du projet : tests, documentation)*
 
 ## Modèle de données
 

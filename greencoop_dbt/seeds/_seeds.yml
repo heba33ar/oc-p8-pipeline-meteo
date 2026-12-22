@@ -1,0 +1,5 @@
+version: 2
+
+seeds:
+  - name: stations_weather_underground
+    description: "Les 2 stations Weather Underground. Informations donnees dans l'enonce du projet, absentes des fichiers Excel"
