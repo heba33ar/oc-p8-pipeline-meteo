@@ -28,3 +28,6 @@ assets/captures/
 # macOS / Office
 .DS_Store
 ~$*
+
+# Fabrication du support de presentation (garde en local)
+scripts/support/
