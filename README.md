@@ -21,7 +21,7 @@ Ingérer les relevés de 6 stations météo (réseau InfoClimat et stations amat
 | `.env.example` | Variables à copier dans `.env` (jamais commité) |
 | `scripts/excel_vers_csv.py` | Convertit les 2 fichiers Excel Weather Underground en CSV en ajoutant le nom de l'onglet (= la date), valeurs inchangées |
 | `data/csv/` | Les 2 CSV produits, lus par Airbyte via le lien GitHub |
-| `greencoop_dbt/` | Projet DBT (à venir) |
+| `greencoop_dbt/` | Projet DBT : `staging` (nettoyage par source), `intermediate` (assemblage), `marts` (schéma en étoile), `seeds` (les 2 stations Weather Underground) |
 | `deploy/aws/` | Déploiement AWS (à venir) |
 
 ## Lancer le projet en local
@@ -40,6 +40,22 @@ Ingérer les relevés de 6 stations météo (réseau InfoClimat et stations amat
    pip install -r scripts/requirements.txt
    python scripts/excel_vers_csv.py
    ```
-6. *(à compléter au fil du projet : DBT, tests, documentation)*
+6. Lancer les transformations DBT (une fois les données chargées par Airbyte dans le schéma `raw`) :
+   ```bash
+   cd greencoop_dbt
+   set -a; source ../.env; set +a
+   dbt seed
+   dbt run
+   ```
+7. *(à compléter au fil du projet : tests, documentation)*
+
+## Modèle de données
+
+Schéma en étoile dans `analytics_marts` :
+
+- `fct_weather_observations` : 1 ligne = 1 relevé d'une station à un moment donné (4 950 lignes)
+- `dim_weather_stations` : 1 ligne = 1 station (6 lignes), reliée par `station_id`
+
+Limite connue : les heures InfoClimat sont en UTC, celles de Weather Underground en heure locale (UTC+2 en octobre).
 
 Versions testées : PostgreSQL 16, abctl v0.30.4, dbt-core 1.12.8, dbt-postgres 1.11.0, pandas 3.1.2, openpyxl 3.1.5.

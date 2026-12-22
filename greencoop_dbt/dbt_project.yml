@@ -36,3 +36,8 @@ models:
     marts:            # schema en etoile pour les Data Scientists
       +materialized: table
       +schema: marts
+
+# Seeds : petits fichiers CSV du projet, charges avec "dbt seed"
+seeds:
+  greencoop_dbt:
+    +schema: staging

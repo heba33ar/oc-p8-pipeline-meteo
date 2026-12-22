@@ -1,0 +1,21 @@
+version: 2
+
+# Les tables chargees par Airbyte dans le schema raw (donnees brutes, non modifiees)
+# Dans les modeles on les appelle avec {{ source('raw', 'nom_de_la_table') }}
+sources:
+  - name: raw
+    schema: raw
+    description: "Donnees brutes chargees par Airbyte (Full refresh | Overwrite, toutes les heures)"
+    tables:
+      - name: infoclimat
+        description: >
+          Fichier JSON InfoClimat charge en une seule ligne : 4 stations (colonne stations)
+          et leurs releves horaires (colonne hourly, une liste par station). Unites : degC, hPa, km/h, mm.
+      - name: wu_ichtegem
+        description: >
+          Station amateur Weather Underground IICHTE19 (Ichtegem, Belgique), un releve toutes les 5 minutes.
+          Valeurs en texte avec l'unite (ex. "56.8 °F") ; sheet_name = jour (011024 = 01/10/2024).
+      - name: wu_la_madeleine
+        description: >
+          Station amateur Weather Underground ILAMAD25 (La Madeleine, France), un releve toutes les 5 minutes.
+          Valeurs en texte avec l'unite (ex. "56.8 °F") ; sheet_name = jour (011024 = 01/10/2024).
