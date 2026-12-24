@@ -21,7 +21,7 @@ dbt_packages/
 logs/
 
 # Livrables et captures d'ecran (gardes en local)
-livrables/
+Construisez_et_testez_une_infrastructure_de_donnees_AbuRabia_Heba/
 assets/captures/
 *.zip
 
